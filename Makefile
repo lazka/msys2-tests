@@ -1,57 +1,16 @@
-.PHONY: toolchain rust python cmake autotools golang fortran ruby perl nodejs runtime ada tools makepkg libtool gettext keyring clean
+suites = toolchain rust python cmake autotools golang fortran ruby perl nodejs runtime ada tools makepkg libtool gettext keyring
 
-all: toolchain rust python cmake autotools golang fortran ruby perl nodejs runtime ada tools makepkg libtool gettext keyring clean
+.PHONY: all test $(suites) clean
 
-toolchain:
-	(cd toolchain && ./test.sh)
+all: test
+	$(MAKE) clean
 
-rust:
-	(cd rust && ./test.sh)
+test: $(suites)
 
-python:
-	(cd python && ./test.sh)
+suite_log = @trap 'echo "::endgroup::"' EXIT; echo "::group::test: $@";
 
-cmake:
-	(cd cmake && ./test.sh)
-
-autotools:
-	$(MAKE) -C autotools
-
-golang:
-	(cd golang && ./test.sh)
-
-fortran:
-	(cd fortran && ./test.sh)
-
-ruby:
-	(cd ruby && ./test.sh)
-
-perl:
-	(cd perl && ./test.sh)
-
-nodejs:
-	(cd nodejs && ./test.sh)
-
-runtime:
-	(cd runtime && ./test.sh)
-
-ada:
-	(cd ada && ./test.sh)
-
-tools:
-	(cd tools && ./test.sh)
-
-makepkg:
-	(cd makepkg && ./test.sh)
-
-libtool:
-	(cd libtool && ./test.sh)
-
-gettext:
-	(cd gettext && ./test.sh)
-
-keyring:
-	(cd keyring && ./test.sh)
+$(suites):
+	$(suite_log) cd $@ && ./test.sh
 
 clean:
 	$(MAKE) -C autotools clean
